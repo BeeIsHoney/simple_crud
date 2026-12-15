@@ -1,10 +1,8 @@
 package org.example.simplecrud.entity;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -21,9 +19,18 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "name can't be blank")
     private String stu_name;
+
+    @NotNull(message = "Age is required")
+    @Min(value = 6, message = "Minimum age is 6")
+    @Max(value = 20, message = "Maximum age is 20")
+
+    @NotNull(message = "Student ID is required")
+    @Column(unique = true, nullable = false)
     private Integer stu_age;
     private Boolean isActive;
+    @NotBlank
     private Integer stu_id;
     private LocalDate localDate = LocalDate.now();
 
