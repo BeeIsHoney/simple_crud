@@ -55,4 +55,20 @@ public class StudentController {
         studentService.deleteStudent(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<GetStudentResponse>> searchByName(@RequestParam("name") String name){
+
+        List<GetStudentResponse> getStudentResponses = StudentMapper.responseList(studentService.searchByName(name));
+
+        return ResponseEntity.status(HttpStatus.FOUND).body(getStudentResponses);
+    }
+
+    @GetMapping("/filter")
+    public ResponseEntity<List<GetStudentResponse>> searchByAgeAndActive(@RequestParam(required = false) Integer age,@RequestParam(required = false) Boolean isActive){
+
+        List<GetStudentResponse> getStudentResponses = StudentMapper.responseList(studentService.searchByAgeAndActive(age,isActive));
+
+        return ResponseEntity.status(HttpStatus.FOUND).body(getStudentResponses);
+    }
 }

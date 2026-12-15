@@ -3,6 +3,7 @@ package org.example.simplecrud.service;
 import lombok.RequiredArgsConstructor;
 import org.example.simplecrud.dao.StudentDao;
 import org.example.simplecrud.dto.CreateStudentRequest;
+import org.example.simplecrud.dto.GetStudentResponse;
 import org.example.simplecrud.dto.UpdateStudentRequest;
 import org.example.simplecrud.entity.Student;
 import org.example.simplecrud.exception.StudentIdAlreadyExistException;
@@ -25,6 +26,14 @@ public class StudentService {
         Student stu = new Student(c.stu_name(),c.stu_age(),c.isActive(),c.stu_id());
 
         return studentDao.save(stu);
+    }
+
+    public List<Student> searchByName(String name){
+        return studentDao.searchByName(name);
+    }
+
+    public List<Student> searchByAgeAndActive(Integer age,Boolean active){
+        return  studentDao.searchByAgendActive(age,active);
     }
 
     public Student findStudentById(Long id){
