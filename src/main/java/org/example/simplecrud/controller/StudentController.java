@@ -28,9 +28,10 @@ public class StudentController {
     }
 
     @GetMapping("/getAll")
-    public ResponseEntity<List<Student>> getAllStudents(){
+    public ResponseEntity<List<GetStudentResponse>> getAllStudents(){
         List<Student> students = studentService.findAllStudent();
-        return ResponseEntity.ok(students);
+        List<GetStudentResponse> studentResponseList = StudentMapper.responseList(students);
+        return ResponseEntity.ok(studentResponseList);
     }
     @PostMapping("/create")
     public ResponseEntity<GetStudentResponse> createStudent(@RequestBody CreateStudentRequest c){
