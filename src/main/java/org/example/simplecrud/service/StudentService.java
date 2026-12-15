@@ -1,9 +1,10 @@
 package org.example.simplecrud.service;
 
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.example.simplecrud.dao.StudentDao;
+import org.example.simplecrud.dto.CreateStudentRequest;
 import org.example.simplecrud.entity.Student;
+import org.example.simplecrud.exception.StudentIdAlreadyExistException;
 import org.example.simplecrud.exception.StudentNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -15,8 +16,16 @@ public class StudentService {
 
     private final StudentDao studentDao;
 
-    public Student createStudent(Student student){
-        return studentDao.save(student);
+    public Student createStudent(CreateStudentRequest c){
+        // Manual Mapping
+        Student stu = new Student(c.stu_name(),c.stu_age(),c.isActive(),c.stu_id());
+
+        for (Student s : studentDao.findAll()){
+            if(c.stu_id().equals(s.getStu_id())){
+                throw new StudentIdAlreadyExistException("this  student id already exist");
+            }
+        }
+        return studentDao.save(stu);
     }
 
     public Student findStudentById(Long id){

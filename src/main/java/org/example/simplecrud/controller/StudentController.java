@@ -1,6 +1,8 @@
 package org.example.simplecrud.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.example.simplecrud.dto.CreateStudentRequest;
+import org.example.simplecrud.dto.GetStudentResponse;
 import org.example.simplecrud.entity.Student;
 import org.example.simplecrud.exception.StudentIdAlreadyExistException;
 import org.example.simplecrud.service.StudentService;
@@ -29,15 +31,11 @@ public class StudentController {
         return ResponseEntity.ok(students);
     }
     @PostMapping("/create")
-    public ResponseEntity<Student> createStudent(@RequestBody Student student){
+    public ResponseEntity<GetStudentResponse> createStudent(@RequestBody CreateStudentRequest c){
 
-        for (Student s : studentService.findAllStudent()){
-            if(student.getStu_id().equals(s.getStu_id())){
-                throw new StudentIdAlreadyExistException("this  student id already exist");
-            }
-        }
-        Student create = studentService.createStudent(student);
-        return  ResponseEntity.status(HttpStatus.CREATED).body(create);
+        Student create = studentService.createStudent(c);
+        GetStudentResponse stu = new GetStudentResponse(create.getStu_name(),create.getStu_age(),create.getIsActive(),create.getStu_id());
+        return  ResponseEntity.status(HttpStatus.CREATED).body(stu);
     }
 
     @PatchMapping("/edit/{stu_id}")
