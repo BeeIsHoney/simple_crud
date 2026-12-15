@@ -21,25 +21,27 @@ public class Student {
     private Long id;
 
     @NotBlank(message = "name can't be blank")
-    private String stu_name;
+    @Column(name = "stu_name")
+    private String stuName;
 
     @NotNull(message = "Age is required")
     @Min(value = 6, message = "Minimum age is 6")
     @Max(value = 20, message = "Maximum age is 20")
-    private Integer stu_age;
+    @Column(name = "stu_age")
+    private Integer stuAge;
     private Boolean isActive;
 
     @NotNull(message = "Student ID is required")
-    @Column(unique = true, nullable = false)
+    @Column(name = "stu_id", unique = true, nullable = false)
     @Positive(message = "Student ID must be positive")
-    private Integer stu_id;
+    private Integer stuId;
     private LocalDate localDate = LocalDate.now();
 
-    public Student(String stu_name,Integer  stu_age, Boolean isActive,Integer stu_id){
-        this.stu_name = stu_name;
-        this.stu_age = stu_age;
+    public Student(String stuName, Integer stuAge, Boolean isActive, Integer stuId) {
+        this.stuName = stuName;
+        this.stuAge = stuAge;
         this.isActive = isActive;
-        this.stu_id = stu_id;
+        this.stuId = stuId;
     }
 
 }

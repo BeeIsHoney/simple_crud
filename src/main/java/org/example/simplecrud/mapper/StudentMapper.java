@@ -9,10 +9,10 @@ public class StudentMapper {
 
     public static GetStudentResponse response(Student student){
         return new GetStudentResponse(
-                student.getStu_name(),
-                student.getStu_age(),
+                student.getStuName(),
+                student.getStuAge(),
                 student.getIsActive(),
-                student.getStu_id()
+                student.getStuId()
         );
     }
 

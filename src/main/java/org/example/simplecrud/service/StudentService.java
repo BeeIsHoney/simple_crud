@@ -35,9 +35,19 @@ public class StudentService {
     public Page<Student> findAllStudents(
             int page, int size, String sortBy, String direction) {
 
+        // Support existing API sort names as well as Java entity property names.
+        String property = switch (sortBy) {
+            case "stu_name" -> "stuName";
+            case "stu_age" -> "stuAge";
+            case "stu_id" -> "stuId";
+            case "is_active" -> "isActive";
+            case "local_date" -> "localDate";
+            default -> sortBy;
+        };
+
         Sort sort = Sort.by(
                 Sort.Direction.fromString(direction),
-                sortBy
+                property
         );
 
         Pageable pageable = PageRequest.of(page, size, sort);
@@ -66,16 +76,16 @@ public class StudentService {
         Student existStu = findStudentById(id);
 
         if(student.stu_name() != null){
-            existStu.setStu_name(student.stu_name());
+            existStu.setStuName(student.stu_name());
         }
         if(student.stu_age() != null){
-            existStu.setStu_age(student.stu_age());
+            existStu.setStuAge(student.stu_age());
         }
         if(student.isActive() != null){
             existStu.setIsActive(student.isActive());
         }
         if(student.stu_id() != null){
-            existStu.setStu_id(student.stu_id());
+            existStu.setStuId(student.stu_id());
         }
 
         return  studentDao.save(existStu);
