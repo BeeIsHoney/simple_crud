@@ -25,12 +25,10 @@ public class Student {
     @NotNull(message = "Age is required")
     @Min(value = 6, message = "Minimum age is 6")
     @Max(value = 20, message = "Maximum age is 20")
-
-    @NotNull(message = "Student ID is required")
-    @Column(unique = true, nullable = false)
     private Integer stu_age;
     private Boolean isActive;
     @NotBlank
+    @Column(unique = true, nullable = false)
     private Integer stu_id;
     private LocalDate localDate = LocalDate.now();
 
