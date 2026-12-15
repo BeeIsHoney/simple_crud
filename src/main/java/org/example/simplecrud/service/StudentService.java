@@ -8,6 +8,10 @@ import org.example.simplecrud.dto.UpdateStudentRequest;
 import org.example.simplecrud.entity.Student;
 import org.example.simplecrud.exception.StudentIdAlreadyExistException;
 import org.example.simplecrud.exception.StudentNotFoundException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -26,6 +30,19 @@ public class StudentService {
         Student stu = new Student(c.stu_name(),c.stu_age(),c.isActive(),c.stu_id());
 
         return studentDao.save(stu);
+    }
+
+    public Page<Student> findAllStudents(
+            int page, int size, String sortBy, String direction) {
+
+        Sort sort = Sort.by(
+                Sort.Direction.fromString(direction),
+                sortBy
+        );
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        return studentDao.findAll(pageable);
     }
 
     public List<Student> searchByName(String name){
@@ -68,4 +85,6 @@ public class StudentService {
         Student del = findStudentById(id);
         studentDao.delete(del);
     }
+
+
 }

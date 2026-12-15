@@ -9,6 +9,7 @@ import org.example.simplecrud.entity.Student;
 import org.example.simplecrud.exception.StudentIdAlreadyExistException;
 import org.example.simplecrud.mapper.StudentMapper;
 import org.example.simplecrud.service.StudentService;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -70,5 +71,21 @@ public class StudentController {
         List<GetStudentResponse> getStudentResponses = StudentMapper.responseList(studentService.searchByAgeAndActive(age,isActive));
 
         return ResponseEntity.status(HttpStatus.FOUND).body(getStudentResponses);
+    }
+
+    @GetMapping("/page")
+    public ResponseEntity<Page<GetStudentResponse>> getStudents(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction
+    ){
+
+      Page<Student> students = studentService.findAllStudents(page, size,sortBy,direction);
+
+      return ResponseEntity.ok(
+              students.map(StudentMapper::response)
+      );
+
     }
 }
