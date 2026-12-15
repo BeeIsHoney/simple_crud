@@ -18,14 +18,12 @@ public class StudentService {
     private final StudentDao studentDao;
 
     public Student createStudent(CreateStudentRequest c){
+            if(studentDao.countByStudentId(c.stu_id()) > 0 ){
+                throw new StudentIdAlreadyExistException("this  student id already exist");
+            }
         // Manual Mapping
         Student stu = new Student(c.stu_name(),c.stu_age(),c.isActive(),c.stu_id());
 
-        for (Student s : studentDao.findAll()){
-            if(c.stu_id().equals(s.getStu_id())){
-                throw new StudentIdAlreadyExistException("this  student id already exist");
-            }
-        }
         return studentDao.save(stu);
     }
 
