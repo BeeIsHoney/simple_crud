@@ -3,6 +3,7 @@ package org.example.simplecrud.controller;
 import lombok.RequiredArgsConstructor;
 import org.example.simplecrud.dto.CreateStudentRequest;
 import org.example.simplecrud.dto.GetStudentResponse;
+import org.example.simplecrud.dto.UpdateStudentRequest;
 import org.example.simplecrud.entity.Student;
 import org.example.simplecrud.exception.StudentIdAlreadyExistException;
 import org.example.simplecrud.mapper.StudentMapper;
@@ -42,10 +43,10 @@ public class StudentController {
     }
 
     @PatchMapping("/edit/{stu_id}")
-    public ResponseEntity<GetStudentResponse> editStudent(@PathVariable("stu_id") Long id, @RequestBody Student student){
+    public ResponseEntity<GetStudentResponse> editStudent(@PathVariable("stu_id") Long id, @RequestBody UpdateStudentRequest student){
         Student existStudent = studentService.editStudent(id,student);
-        GetStudentResponse stu = StudentMapper.response(existStudent);
-        return  ResponseEntity.status(HttpStatus.OK).body(stu);
+        GetStudentResponse stuMap = StudentMapper.response(existStudent);
+        return  ResponseEntity.status(HttpStatus.OK).body(stuMap);
     }
 
     @DeleteMapping("/delete/{stu_id}")

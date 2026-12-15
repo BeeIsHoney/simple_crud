@@ -3,6 +3,7 @@ package org.example.simplecrud.service;
 import lombok.RequiredArgsConstructor;
 import org.example.simplecrud.dao.StudentDao;
 import org.example.simplecrud.dto.CreateStudentRequest;
+import org.example.simplecrud.dto.UpdateStudentRequest;
 import org.example.simplecrud.entity.Student;
 import org.example.simplecrud.exception.StudentIdAlreadyExistException;
 import org.example.simplecrud.exception.StudentNotFoundException;
@@ -36,21 +37,21 @@ public class StudentService {
         return studentDao.findAll();
     }
 
-    public Student editStudent(Long id,Student student){
+    public Student editStudent(Long id, UpdateStudentRequest student){
 
         Student existStu = findStudentById(id);
 
-        if(student.getStu_name() != null){
-            existStu.setStu_name(student.getStu_name());
+        if(student.stu_name() != null){
+            existStu.setStu_name(student.stu_name());
         }
-        if(student.getStu_age() != null){
-            existStu.setStu_age(student.getStu_age());
+        if(student.stu_age() != null){
+            existStu.setStu_age(student.stu_age());
         }
-        if(student.getIsActive() != null){
-            existStu.setIsActive(student.getIsActive());
+        if(student.isActive() != null){
+            existStu.setIsActive(student.isActive());
         }
-        if(student.getStu_id() != null){
-            existStu.setStu_id(student.getStu_id());
+        if(student.stu_id() != null){
+            existStu.setStu_id(student.stu_id());
         }
 
         return  studentDao.save(existStu);
