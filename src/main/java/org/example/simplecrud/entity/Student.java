@@ -17,6 +17,7 @@ public class Student {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
 
     @NotBlank(message = "name can't be blank")
@@ -27,8 +28,10 @@ public class Student {
     @Max(value = 20, message = "Maximum age is 20")
     private Integer stu_age;
     private Boolean isActive;
-    @NotBlank
+
+    @NotNull(message = "Student ID is required")
     @Column(unique = true, nullable = false)
+    @Positive(message = "Student ID must be positive")
     private Integer stu_id;
     private LocalDate localDate = LocalDate.now();
 

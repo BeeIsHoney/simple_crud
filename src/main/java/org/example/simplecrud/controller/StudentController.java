@@ -1,5 +1,6 @@
 package org.example.simplecrud.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.simplecrud.dto.CreateStudentRequest;
 import org.example.simplecrud.dto.GetStudentResponse;
@@ -35,7 +36,7 @@ public class StudentController {
         return ResponseEntity.ok(studentResponseList);
     }
     @PostMapping("/create")
-    public ResponseEntity<GetStudentResponse> createStudent(@RequestBody CreateStudentRequest c){
+    public ResponseEntity<GetStudentResponse> createStudent(@Valid @RequestBody CreateStudentRequest c){
 
         Student create = studentService.createStudent(c);
         GetStudentResponse stu =  StudentMapper.response(create);
